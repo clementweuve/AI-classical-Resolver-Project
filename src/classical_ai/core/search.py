@@ -7,22 +7,68 @@ class Problem(ABC):
 
     @abstractmethod
     def actions(self, state):
+        """Search the list of possible actions from the current state based on the rules governing the problem.
+        
+        Args:
+            state : The state from which we search for the next possible actions.
+
+        Returns:
+            A list of different possible actions.
+        """
         pass
 
     @abstractmethod
     def transition(self, state, action):
+        """Search the next state reached after doing an action from a state.
+        
+        Args:
+            state : the current state
+            action : the action chosen considering the problem
+
+        Returns:
+            a new state.
+        """
         pass
 
     @abstractmethod
     def goal_test(self, state) -> bool:
+        """Check if the state is considered as a goal regarding the problem.
+        
+        Args:
+            state : the state checked.
+
+
+        Returns:
+            A boolean value. True means that the state is a goal.
+        """
         pass
 
     @abstractmethod
     def action_cost(self, first_state, action, arrived_state) -> int:
+        """Formulate the cost of an action that allows one to move from one state to another.
+        
+        Args:
+            first state : the initial state from which the action begins
+            action : the action chosen based on the problem
+            arrived_state : the arrival state following the action from the previous state.
+
+
+        Returns:
+            A value corresponding to the cost of the action
+        """
         return 1
 
     @abstractmethod
     def heuristique(self, state) -> float:
+        """Estimates the "numerical distance" between the state being studied and the goal to be achieved.
+        
+        Args:
+            state : the assessed state
+
+        Returns:
+            a value (lower is better)
+
+        """
         return 0
 
 
@@ -35,6 +81,14 @@ class Node:
         self.depth=depth
 
     def expansion(self, problem:Problem) -> list[Node]:
+        """Retrieve all the children from the node.
+
+        Args:
+            problem: Problem on which the node depends.
+
+        Returns:
+            The list of children of the node.
+        """
         actions = problem.actions(self.current_state)
         children = []
         for a in actions:
@@ -45,6 +99,11 @@ class Node:
             
 
     def get_path(self):
+        """Retrieves the path between the node and the initial node.
+        
+        Returns : 
+            The list of different nodes forming the path.
+        """
         if self.parent is None:
             return [self]
         else:
