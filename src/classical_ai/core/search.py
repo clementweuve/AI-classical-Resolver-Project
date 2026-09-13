@@ -1,5 +1,5 @@
-from abc import ABC, abstractmethod
 from __future__ import annotations
+from abc import ABC, abstractmethod
 
 class Problem(ABC):
     def __init__(self, init_state):
