@@ -23,16 +23,16 @@ class Taquins_Pb(Problem):
         temp = list(state)
         match action:
             case "UP":
-                temp[id]=temp[id-3]
+                temp[id]=temp[id-3] #swap entre 0 et le chiffre du dessus
                 temp[id-3]=0
             case "DOWN":
-                temp[id]=temp[id+3]
+                temp[id]=temp[id+3] #swap entre 0 et le chiffre en dessous
                 temp[id+3]=0
             case "LEFT":
-                temp[id]=temp[id-1]
+                temp[id]=temp[id-1] #swap entre 0 et le chiffre a gauche
                 temp[id-1]=0
             case "RIGHT":
-                temp[id]=temp[id+1]
+                temp[id]=temp[id+1] #swap entre 0 et le chiffre a droite
                 temp[id+1]=0
         return tuple(temp)
             
