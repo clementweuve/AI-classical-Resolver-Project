@@ -1,14 +1,19 @@
 from classical_ai.problems.taquins import Taquins_Pb
-from classical_ai.search.uninformed import bfs, dfs
+from classical_ai.search.uninformed import bfs, dfs, ucs
 
 def test_bfs_taquins():
     start_state = (5, 2, 3, 4, 1, 6, 8, 0, 7)
     problem = Taquins_Pb(start_state)
 
-    solution = bfs(problem)
-    print(solution.current_state)
-
-    assert solution.current_state == (1, 2, 3, 4, 5, 6, 7, 8, 0)
+    solution1 = bfs(problem)
+    solution2 = dfs(problem)
+    solution3 = ucs(problem)
+    assert solution1.current_state == (1, 2, 3, 4, 5, 6, 7, 8, 0)
+    assert solution2.current_state == (1, 2, 3, 4, 5, 6, 7, 8, 0)
+    assert solution3.current_state == (1, 2, 3, 4, 5, 6, 7, 8, 0)
+    print("BFS : en ", solution1.acc_cost, "etapes")
+    print("DFS : en ", solution2.acc_cost, "etapes")
+    print("UCS : en ", solution3.acc_cost, "etapes")
 
 
 test_bfs_taquins()
