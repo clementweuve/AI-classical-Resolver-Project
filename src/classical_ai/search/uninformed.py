@@ -58,3 +58,4 @@ def ucs(pb:Problem) -> Node | None:
                     return n
                 else:
                     heappush(queue, n)
+    return None
