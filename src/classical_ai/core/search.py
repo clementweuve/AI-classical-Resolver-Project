@@ -111,3 +111,12 @@ class Node:
 
     def __lt__(self, other:Node) -> bool:
         return self.acc_cost < other.acc_cost
+
+    def is_cycle(self, state) -> bool:
+        """Verifie si l'etat donné apparait déjà dans la branche menant à ce noeud."""
+        current = self
+        while current != None:
+            if current.current_state == state:
+                return True
+            current = current.parent
+        return False

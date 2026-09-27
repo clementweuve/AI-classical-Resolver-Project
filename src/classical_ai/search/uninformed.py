@@ -40,6 +40,22 @@ def dfs(pb:Problem) -> Node | None:
                     pile.append(n)
     return None
 
+def ids(pb:Problem, depth_limit:int=1) -> Node | None:
+    start = Node(current_state=pb.init_state)
+    if pb.goal_test(start.current_state):
+        return start
+    pile = deque([start])
+    while pile:
+        node = pile.pop()
+        children = node.expansion(pb)
+        for n in reversed(children):
+            if not node.is_cycle(n.current_state) and n.depth<=depth_limit:
+                if pb.goal_test(n.current_state):
+                    return n
+                else:
+                    pile.append(n)
+    return ids(pb, depth_limit+1)
+
 def ucs(pb:Problem) -> Node | None:
     start = Node(current_state=pb.init_state)
     queue = []
