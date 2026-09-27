@@ -42,20 +42,19 @@ def dfs(pb:Problem) -> Node | None:
 
 def ucs(pb:Problem) -> Node | None:
     start = Node(current_state=pb.init_state)
-    if pb.goal_test(start.current_state):
-        return start
     queue = []
     heappush(queue, start)
-    reached = set()
-    reached.add(start.current_state)
+    reached = {start.current_state: start.acc_cost}
+    nodes_expanded = 0
     while queue:
+        nodes_expanded += 1
         node = heappop(queue)
+        if pb.goal_test(node.current_state):
+            print("UCS : ", nodes_expanded, " noeuds explores")
+            return node
         children = node.expansion(pb)
         for n in (children):
-            if n.current_state not in reached:
-                reached.add(n.current_state)
-                if pb.goal_test(n.current_state):
-                    return n
-                else:
-                    heappush(queue, n)
+            if n.current_state not in reached or n.acc_cost < reached[n.current_state]:
+                reached[n.current_state] = n.acc_cost
+                heappush(queue,  n)
     return None

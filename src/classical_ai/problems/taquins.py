@@ -44,4 +44,12 @@ class Taquins_Pb(Problem):
         return super().action_cost(first_state, action, arrived_state)
 
     def heuristique(self, state):
-        return super().heuristique(state)
+        """
+        Heuristique simple du jeu des taquins. On compte le nombre de taquins mal placés.
+        Remarque : la distance de Manhattan de chaque taquin par rapport à son placement cible domine notre heuristique (AIMA chapitre 3)
+        """
+        h = 0
+        for i in range(0,9):
+            if state[i]!=0 and state[i] != i+1 :
+                h+=1
+        return h
