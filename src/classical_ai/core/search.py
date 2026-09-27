@@ -113,7 +113,12 @@ class Node:
         return self.acc_cost < other.acc_cost
 
     def is_cycle(self, state) -> bool:
-        """Verifie si l'etat donné apparait déjà dans la branche menant à ce noeud."""
+        """Search for the existence of a cycle in the tree.
+        
+        Returns : 
+            -True if a cycle is found
+            -False else
+        """
         current = self
         while current != None:
             if current.current_state == state:
