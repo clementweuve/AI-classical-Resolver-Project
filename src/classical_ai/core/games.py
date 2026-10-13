@@ -31,4 +31,8 @@ class Game(ABC):
         """retourne la val d'un etat terminal pour un joueur donné <--- temporaire"""
         pass
 
+    def is_valid_action(self, state, action) -> bool:
+        """Vérifie si l'action est légale dans l'état donné."""
+        return action in self.actions(state)
+
 

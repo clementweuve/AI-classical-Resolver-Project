@@ -16,6 +16,10 @@ def decision_minimax(game:Game,state):
             v2, a2 = min_value(game, game.transition(state,act))
             if v2>v:
                 v,coup = v2, act
+        #print("------MAX------")
+        #print(state)
+        #print("Coup choisi", coup)
+        #print("Prochain état", game.transition(state,coup))
         return (v,coup)
 
     def min_value(game:Game, state):
@@ -27,6 +31,10 @@ def decision_minimax(game:Game,state):
             v2, a2 = max_value(game, game.transition(state,act))
             if v2<v:
                 v,coup = v2, act
+        #print("------Min------")
+        #print(state)
+        #print("Coup choisi", coup)
+        #print("Prochain état", game.transition(state,coup))
         return (v,coup)
 
     v, coup = max_value(game,state)
