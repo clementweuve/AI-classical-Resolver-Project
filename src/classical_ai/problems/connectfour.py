@@ -55,8 +55,6 @@ class ConnectFour(Game):
                 if (fenetre.count(1)==4 or fenetre.count(2)==4):
                     return True
                 
-        
-        # 5. Somme sur les diagonales descendantes
         for r in range(3, 6):
             for c in range(7 - 3):
                 fenetre = [state[(r-i)*7+(c+i)] for i in range(4)]

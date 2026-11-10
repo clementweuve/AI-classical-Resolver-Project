@@ -111,7 +111,6 @@ def decision_minimax_depthmax(game:Game,state, max_depth:int):
         for act in game.actions(state):
             if depth==max_depth:
                 v2 = game.utility(game.transition(state,act), player)
-                #print(v2)
             else:
                 v2, a2 = min_value(game, game.transition(state,act), alpha, beta, depth + 1)
             if v2>v:
@@ -133,7 +132,6 @@ def decision_minimax_depthmax(game:Game,state, max_depth:int):
         for act in game.actions(state):
             if depth==max_depth:
                 v2 = game.utility(game.transition(state,act), player)
-                #print(v2)
             else:
                 v2, a2 = max_value(game, game.transition(state,act), alpha, beta,depth + 1)
             if v2<v:
