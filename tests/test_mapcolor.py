@@ -1,5 +1,6 @@
 from classical_ai.problems.map_color import Map_Color
 from classical_ai.csp.consistency import AC3
+from classical_ai.csp.solvers import backtracking_exploration
 import pytest
 
 @pytest.fixture #equivalent du beforeeach de junit
@@ -43,4 +44,37 @@ def test_AC3_ArcWithOnlyOneColor(model_csp):
     domains["NGS"] = ["R"]
     domains["Q"] = ["R"]
     csp = Map_Color(vars, domains, neighbors)
-    assert AC3(csp)==False, "TN has too many neighbors for only 3 colours"
+    assert AC3(csp)==False, "fail"
+
+def test_BacktrackingExp_basemodel(model_csp):
+    vars, domains, neighbors = model_csp
+    csp = Map_Color(vars, domains, neighbors)
+    assert backtracking_exploration(csp)!=None, "base model not validated"
+
+def test_BacktrackingExp_SmallerDomainOnT(model_csp):
+    vars, domains, neighbors = model_csp
+    domains["T"] = ["R"]
+    csp = Map_Color(vars, domains, neighbors)
+    assert backtracking_exploration(csp)!=None, "T with only red should pass"
+
+def test_BacktrackingExp_ArcWithOnlyOneColor(model_csp):
+    vars, domains, neighbors = model_csp
+    domains["NGS"] = ["R"]
+    domains["Q"] = ["R"]
+    csp = Map_Color(vars, domains, neighbors)
+    assert backtracking_exploration(csp)==None, "fail"
+
+def test_AC3okayButNoSolution(model_csp):
+    vars, domains, neighbors = model_csp
+    domains={"AO": ["R", "G"], 
+                 "TN": ["R", "G"],
+                 "AM": ["R", "G"],
+                 "Q": ["R", "G"],
+                 "NGS": ["R", "G"],
+                 "V": ["R", "G"],
+                 "T": ["R", "G"],
+                 }
+    csp = Map_Color(vars, domains, neighbors)
+    assert AC3(csp)==True, "AC3 not valid"
+    csp = Map_Color(vars, domains, neighbors)
+    assert backtracking_exploration(csp)==None, "Backtracking failed"

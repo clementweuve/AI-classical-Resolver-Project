@@ -12,10 +12,13 @@ class CSP(ABC):
         pass
 
     def get_vars(self)->list:
-        return vars
+        return self.vars
 
-    def get_neighbors(self, key)->dict:
+    def get_neighbors(self, key)->list:
         return self.neighbors[key]
+
+    def get_all_neighbors(self)->dict:
+        return self.neighbors
 
     def remove_from_domain(self, key, v)->None:
         self.domains[key].remove(v)
@@ -23,6 +26,9 @@ class CSP(ABC):
 
     def get_domain(self, key)->dict:
         return self.domains[key]
+
+    def get_all_domains(self)->dict:
+        return self.domains
 
     def get_all_arcs(self)->list:
         """
