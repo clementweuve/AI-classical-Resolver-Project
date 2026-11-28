@@ -76,11 +76,14 @@ def test_BacktrackingTrueSudoku():
     result = backtracking_exploration(csp)
 
     print("Etat final : ")
-    print("_________________")
+    print("_____________________________________")
     for i in range(0,9):
         for j in range(0,8):
-            print(result[j+9*i], end=" ")
-        print(result[8+9*i])
-    print("‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾")
+            print("|", result[j+9*i], end=" ")
+        print("|", result[8+9*i], "|")
+        if (i % 3 == 2):
+            print("|———————————+———————————+———————————|")
+        else:
+            print("|-----------|-----------|-----------|")
 
 test_BacktrackingTrueSudoku()
