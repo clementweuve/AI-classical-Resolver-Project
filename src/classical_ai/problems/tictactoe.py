@@ -44,7 +44,7 @@ class TicTacToe(Game):
                         return True
         return False
 
-    def utility(self, state, player):
+    def utility(self, state, player)->int:
           if self.to_move(state)!=player:
                 return state.count(0)
           else: 

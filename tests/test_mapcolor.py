@@ -3,7 +3,7 @@ from classical_ai.csp.consistency import AC3
 from classical_ai.csp.solvers import backtracking_exploration
 import pytest
 
-@pytest.fixture #equivalent du beforeeach de junit
+@pytest.fixture
 def model_csp():
     vars = ["AO", "TN", "AM", "Q", "NGS", "V", "T"]
     domains={"AO": ["R", "G", "B"], 
@@ -22,8 +22,8 @@ def model_csp():
              "V": ["AM", "NGS"],
              "T": [],
     }
-    yield vars, domains, neighbors #met en pause le beforeeach et donne les variables au test
-
+    yield vars, domains, neighbors 
+    
     vars.clear()
     domains.clear()
     neighbors.clear()

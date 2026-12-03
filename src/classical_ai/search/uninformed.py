@@ -66,7 +66,7 @@ def ucs(pb:Problem) -> Node | None:
         nodes_expanded += 1
         node = heappop(queue)
         if pb.goal_test(node.current_state):
-            print("UCS : ", nodes_expanded, " noeuds explores")
+            print("UCS : ", node.acc_cost, " noeuds explores")
             return node
         children = node.expansion(pb)
         for n in (children):
