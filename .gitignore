@@ -1,16 +1,16 @@
-# Environnement virtuel
 .venv/
 env/
 
-# Cache Python
 __pycache__/
 *.py[cod]
 
-# Tests et métriques
 .pytest_cache/
 .mypy_cache/
 .coverage
 
-# Configuration locale de l'éditeur
 .vscode/
 .idea/
+
+*.egg-info/
+dist/
+build/
