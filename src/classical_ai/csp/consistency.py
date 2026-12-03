@@ -1,6 +1,18 @@
 from classical_ai.core.csp import CSP
 
 def AC3(csp:CSP)->bool:
+    """
+        AC3 algorithm to check arc consistency.
+
+        Args:
+            csp
+
+        Returns:
+            A boolean (true means that the csp is arc consistent)
+
+    
+    
+    """
 
     def reviser(csp:CSP, xi:tuple, xj:tuple)->bool:
         modif = False

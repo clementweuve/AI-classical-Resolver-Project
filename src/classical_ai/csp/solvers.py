@@ -2,6 +2,17 @@ from classical_ai.core.csp import CSP
 from classical_ai.csp.heuristics import MRV, LCV
 
 def backtracking_exploration(csp)->dict|None:
+    """
+    Backtracking algorithm to solve a CSP-type problem.
+
+    Args :
+        csp
+
+    Returns:
+        If a solution is found: a dictionary describing the solution
+        If no solution is found: None
+    
+    """
 
     def backtrack(csp:CSP, affectation)->dict|None:
         complete = True
