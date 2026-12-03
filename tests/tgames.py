@@ -87,5 +87,5 @@ def test_connectfour():
         print(start_state[6+7*i])
     print("‾‾‾‾‾‾‾")
 
-#test_tictactoe()
-test_connectfour()
+test_tictactoe()
+#test_connectfour()
