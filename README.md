@@ -10,11 +10,11 @@ The goal of this project is to build a clean, modular architecture capable of so
 
 ### 1. Classical Search (Uninformed & Informed)
 * **Uninformed Exploration:** Breadth-First Search (**BFS**), Depth-First Search (**DFS**), and Uniform Cost Search (**UCS**).
-* **Heuristic-Guided Search:** **Greedy Best-First Search** and **A\*** using admissible heuristics ($f(n) = g(n) + h(n)$).
-* **Application:** Optimal pathfinding on grids and weighted graphs.
+* **Heuristic-Guided Search:** **Greedy Best-First Search** and **A\*** using admissible heuristics (f(n) = g(n) + h(n)).
+* **Application:** Optimal pathfinding on a **sliding puzzle**.
 
 ### 2. Adversarial Search (Game Theory)
-* **Algorithms:** **Minimax** optimized with **Alpha-Beta ($\alpha$-$\beta$) Pruning**.
+* **Algorithms:** **Minimax** optimized with **Alpha-Beta (α-β) Pruning**.
 * **Evaluation:** Depth-limited heuristic evaluation scoring alignment opportunities and positional board control.
 * **Application:** Autonomous AI agent for **Tic Tac Toe** and **Connect Four** ($6 \times 7$).
 
@@ -33,8 +33,8 @@ The CSP engine solves highly constrained puzzles :
 
 ![Extreme Sudoku Solution](assets/sudoku_extreme.png)
 
-### Pathfinding (A*) & Connect Four (Alpha-Beta)
-![A* and Connect Four Demo](assets/games_example.png)
+### Connect Four and TicTacToe
+![Connect Four Demo](assets/games_example.png)
 
 ---
 
